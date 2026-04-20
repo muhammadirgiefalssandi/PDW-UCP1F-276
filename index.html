@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tech Community | Website Komunitas Teknologi</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+        }
+
+        /* Container Utama */
+        .main-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Card Utama */
+        .content-card {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+            margin-top: 20px;
+            margin-bottom: 20px;
+        }
+
+        /* Navigasi Tab */
+        .nav-tabs-custom {
+            border-bottom: 3px solid #e0e0e0;
+            background: #f8f9fa;
+            padding: 0 20px;
+        }
+
+        .nav-tabs-custom .nav-link {
+            border: none;
+            font-size: 1.1rem;
+            font-weight: 600;
+            padding: 15px 25px;
+            color: #555;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-tabs-custom .nav-link:hover {
+            color: #667eea;
+            background: transparent;
+        }
+
+        .nav-tabs-custom .nav-link.active {
+            color: #667eea;
+            background: transparent;
+        }
+
+        .nav-tabs-custom .nav-link.active::after {
+            content: '';
+            position: absolute;
+            bottom: -3px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+        }
+
+        /* Tab Content */
+        .tab-content {
+            padding: 30px;
+            background: white;
+        }
+
+        /* Kartu Informasi */
+        .info-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .feature-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+            transition: transform 0.3s ease;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            height: 100%;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 15px;
+        }
+
+        /* Tabel */
+        .table-custom {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .table-custom thead {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+        }
+
+        .table-custom th, .table-custom td {
+            padding: 15px;
+            vertical-align: middle;
+        }
+
+        /* Form */
+        .form-container {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 30px;
+        }
+
+        .form-label {
+            font-weight: 600;
+            color: #333;
+        }
+
+        .form-control, .form-select {
+            border-radius: 10px;
+            border: 2px solid #e0e0e0;
+            padding: 10px 15px;
+            transition: all 0.3s ease;
+        }
+
+        .form-control:focus, .form-select:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+        }
+
+        .btn-primary-custom {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border: none;
+            border-radius: 10px;
+            padding: 12px 30px;
+            font-weight: 600;
+            color: white;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary-custom:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        /* Multimedia */
+        .media-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+        }
+
+        .media-card img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+
+        audio, video {
+            width: 100%;
+            border-radius: 10px;
+        }
+
+        /* Footer */
+        .footer {
+            background: #2d3748;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            border-radius: 0 0 20px 20px;
+        }
+
+        /* Animasi */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .tab-pane {
+            animation: fadeIn 0.5s ease;
+        }
+
+        /* Alert */
+        .alert-custom {
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="main-container">
+    <div class="content-card">
+        <!-- Header -->
+        <div class="info-card">
+            <h1 class="display-4 fw-bold">
+                <i class="fas fa-code"></i> Tech Community
+            </h1>
+            <p class="lead">Tempat berkumpulnya para inovator dan pengembang teknologi</p>
+        </div>
+
+        <!-- Navigasi Tab -->
+        <ul class="nav nav-tabs nav-tabs-custom" id="myTab" role="tablist">
+            <li class="nav-item" role="presentation">
+                <button class="nav-link active" id="home-tab" data-bs-toggle="tab" data-bs-target="#home" type="button" role="tab">
+                    <i class="fas fa-home"></i> Beranda
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="form-tab" data-bs-toggle="tab" data-bs-target="#form" type="button" role="tab">
+                    <i class="fas fa-user-plus"></i> Pendaftaran
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="multimedia-tab" data-bs-toggle="tab" data-bs-target="#multimedia" type="button" role="tab">
+                    <i class="fas fa-photo-video"></i> Multimedia
+                </button>
+            </li>
+        </ul>
+
+        <!-- Konten Tab -->
+        <div class="tab-content" id="myTabContent">
+            
+            <!-- Halaman Beranda -->
+            <div class="tab-pane fade show active" id="home" role="tabpanel">
+                <div class="row mb-4">
+                    <div class="col-12">
+                        <h2 class="text-center mb-4">Selamat Datang di Tech Community</h2>
+                        <p class="text-center text-muted">Komunitas yang berfokus pada pengembangan teknologi, inovasi, dan kolaborasi</p>
+                    </div>
+                </div>
+
+                <div class="row mb-5">
+                    <div class="col-md-4 mb-3">
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-laptop-code"></i>
+                            </div>
+                            <h4>Belajar Bareng</h4>
+                            <p>Workshop rutin, webinar, dan sesi coding bersama setiap minggu</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <h4>Kolaborasi</h4>
+                            <p>Tempat bertukar ide dan mengerjakan proyek open source bersama</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-calendar-alt"></i>
+                            </div>
+                            <h4>Event & Meetup</h4>
+                            <p>Networking, sharing session, dan gathering anggota komunitas</p>
+                        </div>
+                    </div>
+                </div>
+
+                <h3 class="mb-3">
+                    <i class="fas fa-users"></i> Daftar Anggota Tech Community
+                </h3>
+                <div class="table-responsive">
+                    <table class="table table-custom">
+                        <thead>
+                            <tr>
+                                <th>No</th>
+                                <th><i class="fas fa-user"></i> Nama Lengkap</th>
+                                <th><i class="fas fa-envelope"></i> Email</th>
+                                <th><i class="fas fa-code-branch"></i> Bidang Minat</th>
+                            </tr>
+                        </thead>
+                        <tbody id="anggotaTable">
+                            <tr>
+                                <td colspan="4" class="text-center text-muted">
+                                    <i class="fas fa-inbox"></i> Belum ada anggota terdaftar
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Halaman Form Pendaftaran -->
+            <div class="tab-pane fade" id="form" role="tabpanel">
+                <div class="row justify-content-center">
+                    <div class="col-md-8">
+                        <div class="form-container">
+                            <h3 class="text-center mb-4">
+                                <i class="fas fa-user-plus"></i> Form Pendaftaran Anggota
+                            </h3>
+                            <form id="memberForm">
+                                <div class="mb-3">
+                                    <label for="nama" class="form-label">
+                                        <i class="fas fa-user"></i> Nama Lengkap
+                                    </label>
+                                    <input type="text" class="form-control" id="nama" placeholder="Masukkan nama lengkap" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="email" class="form-label">
+                                        <i class="fas fa-envelope"></i> Email
+                                    </label>
+                                    <input type="email" class="form-control" id="email" placeholder="contoh@email.com" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="bidang" class="form-label">
+                                        <i class="fas fa-code-branch"></i> Bidang Minat
+                                    </label>
+                                    <select class="form-select" id="bidang" required>
+                                        <option value="">Pilih bidang minat...</option>
+                                        <option>Frontend Developer</option>
+                                        <option>Backend Developer</option>
+                                        <option>Fullstack Developer</option>
+                                        <option>Data Scientist</option>
+                                        <option>UI/UX Designer</option>
+                                        <option>Mobile Developer</option>
+                                        <option>DevOps Engineer</option>
+                                    </select>
+                                </div>
+                                <button type="submit" class="btn btn-primary-custom w-100">
+                                    <i class="fas fa-paper-plane"></i> Daftar Sekarang
+                                </button>
+                            </form>
+                            <div id="alertMessage" class="mt-3"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Halaman Multimedia -->
+            <div class="tab-pane fade" id="multimedia" role="tabpanel">
+                <h3 class="text-center mb-4">
+                    <i class="fas fa-photo-video"></i> Galeri Tech Community
+                </h3>
+                
+                <!-- Galeri Gambar -->
+                <div class="row mb-4">
+                    <div class="col-md-6">
+                        <div class="media-card">
+                            <img src="https://picsum.photos/id/0/500/300" alt="Workshop Coding">
+                            <div class="p-3">
+                                <h5><i class="fas fa-code"></i> Workshop Coding</h5>
+                                <p>Suasana workshop pengembangan web bersama mentor berpengalaman</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="media-card">
+                            <img src="https://picsum.photos/id/1/500/300" alt="Meetup Komunitas">
+                            <div class="p-3">
+                                <h5><i class="fas fa-users"></i> Meetup Bulanan</h5>
+                                <p>Diskusi santai sambil menikmati kopi dan berbagi pengalaman</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Audio -->
+                <div class="media-card p-4 mb-4">
+                    <h5 class="mb-3"><i class="fas fa-music"></i> Lagu Kebanggaan Tech Community</h5>
+                    <audio controls>
+                        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+                        Browser Anda tidak mendukung pemutar audio.
+                    </audio>
+                    <p class="text-muted mt-2 small">*Audio inspirasi untuk membangkitkan semangat berkarya</p>
+                </div>
+
+                <!-- Video -->
+                <div class="media-card p-4">
+                    <h5 class="mb-3"><i class="fas fa-video"></i> Video Profile Tech Community</h5>
+                    <div class="ratio ratio-16x9">
+                        <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="YouTube video" allowfullscreen></iframe>
+                    </div>
+                    <p class="text-muted mt-2 small">*Kenali lebih dekat aktivitas seru Tech Community</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <p class="mb-0">
+                <i class="fas fa-code"></i> Tech Community 2026 | 
+                Website Sederhana Tanpa Database | 
+                Data Tersimpan Sementara di Memori
+            </p>
+        </div>
+    </div>
+</div>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+    // Array untuk menyimpan data anggota
+    let anggotaArray = [];
+
+    // Load data dari localStorage saat halaman dimuat
+    function loadData() {
+        const stored = localStorage.getItem('techCommunityAnggota');
+        if (stored) {
+            anggotaArray = JSON.parse(stored);
+        }
+        tampilkanAnggota();
+    }
+
+    // Simpan data ke localStorage
+    function saveData() {
+        localStorage.setItem('techCommunityAnggota', JSON.stringify(anggotaArray));
+    }
+
+    // Tampilkan data anggota ke tabel
+    function tampilkanAnggota() {
+        const tableBody = document.getElementById('anggotaTable');
+        if (!tableBody) return;
+
+        if (anggotaArray.length === 0) {
+            tableBody.innerHTML = `
+                <tr>
+                    <td colspan="4" class="text-center text-muted">
+                        <i class="fas fa-inbox"></i> Belum ada anggota terdaftar
+                    </td>
+                </tr>
+            `;
+            return;
+        }
+
+        let html = '';
+        anggotaArray.forEach((anggota, index) => {
+            html += `
+                <tr>
+                    <td>${index + 1}</td>
+                    <td><i class="fas fa-user"></i> ${anggota.nama}</td>
+                    <td><i class="fas fa-envelope"></i> ${anggota.email}</td>
+                    <td><i class="fas fa-tag"></i> ${anggota.bidang}</td>
+                </tr>
+            `;
+        });
+        tableBody.innerHTML = html;
+    }
+
+    // Tampilkan alert
+    function tampilkanAlert(pesan, tipe) {
+        const alertDiv = document.getElementById('alertMessage');
+        if (alertDiv) {
+            const alertClass = tipe === 'success' ? 'alert-success' : 'alert-danger';
+            alertDiv.innerHTML = `
+                <div class="alert ${alertClass} alert-dismissible fade show alert-custom" role="alert">
+                    <i class="fas ${tipe === 'success' ? 'fa-check-circle' : 'fa-exclamation-triangle'}"></i> 
+                    ${pesan}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            `;
+            
+            // Auto close setelah 3 detik
+            setTimeout(() => {
+                const alert = alertDiv.querySelector('.alert');
+                if (alert) alert.remove();
+            }, 3000);
+        }
+    }
+
+    // Simpan anggota baru
+    function simpanAnggota(event) {
+        event.preventDefault();
+        
+        const nama = document.getElementById('nama')?.value;
+        const email = document.getElementById('email')?.value;
+        const bidang = document.getElementById('bidang')?.value;
+
+        if (!nama || !email || !bidang) {
+            tampilkanAlert('Semua field harus diisi!', 'danger');
+            return;
+        }
+
+        // Validasi email sederhana
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailRegex.test(email)) {
+            tampilkanAlert('Format email tidak valid!', 'danger');
+            return;
+        }
+
+        // Simpan ke array
+        anggotaArray.push({ nama, email, bidang });
+        saveData();
+        tampilkanAnggota();
+
+        // Reset form
+        document.getElementById('memberForm').reset();
+        
+        tampilkanAlert('Selamat! Pendaftaran berhasil. Data tersimpan di memori.', 'success');
+        
+        // Pindah ke tab beranda setelah 1.5 detik
+        setTimeout(() => {
+            // Aktifkan tab beranda
+            const homeTab = document.getElementById('home-tab');
+            const bootstrapTab = new bootstrap.Tab(homeTab);
+            bootstrapTab.show();
+        }, 1500);
+    }
+
+    // Inisialisasi saat halaman dimuat
+    document.addEventListener('DOMContentLoaded', () => {
+        loadData();
+        
+        const form = document.getElementById('memberForm');
+        if (form) {
+            form.addEventListener('submit', simpanAnggota);
+        }
+    });
+
+    // Refresh tabel setiap kali tab beranda diaktifkan
+    document.getElementById('home-tab')?.addEventListener('shown.bs.tab', function() {
+        tampilkanAnggota();
+    });
+</script>
+
+</body>
+</html>
